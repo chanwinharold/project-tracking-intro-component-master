@@ -3,36 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+    <meta name="description" content="Project tracking intro component">
 
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="assets/styles/style.css">
+
+    <script src="assets/scripts/index.js" defer></script>
 
     <title>Frontend Mentor | Project tracking intro component</title>
-
-    <!--    <style>-->
-    <!--        .attribution { font-size: 11px; text-align: center; }-->
-    <!--        .attribution a { color: hsl(228, 45%, 44%); }-->
-    <!--    </style>-->
 </head>
 <body>
-Product
-Features
-Pricing
-Login
+<div class="bg-blue-shape"></div>
+<header class="header">
+    <div class="header__logo">
+        <a>
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><g>
+                <path d="M0 32V.241h23.041zM31.15 32V.241h-4.411L17.48 13.158zM3.645 32l11.854-15.879L27.353 32z"/></g>
+            </svg>
+        </a>
+    </div>
+    <nav id="menu-nav" class="header__navigate mobile-nav">
+        <ul class="header__list">
+            <li class="header__list__items"><a>Product</a></li>
+            <li class="header__list__items"><a>Features</a></li>
+            <li class="header__list__items"><a>Pricing</a></li>
+        </ul>
+        <span class="header__login"><a>Login</a></span>
+    </nav>
 
-New
-Monograph Dashboard
+    <div class="header__menus">
+        <!--    HAMBURGER MENU    -->
+        <svg id="menu-open" xmlns="http://www.w3.org/2000/svg" width="24" height="16">
+            <g fill="#242942" fill-rule="evenodd">
+                <path d="M0 0h24v2H0zM0 7h24v2H0zM0 14h24v2H0z"/>
+            </g>
+        </svg>
+        <!--    CLOSE MENU    -->
+        <svg id="menu-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+            <path fill="#242942" fill-rule="evenodd" d="M17.778.808l1.414 1.414L11.414 10l7.778 7.778-1.414 1.414L10 11.414l-7.778 7.778-1.414-1.414L8.586 10 .808 2.222 2.222.808 10 8.586 17.778.808z"/>
+        </svg>
+    </div>
+</header>
 
-Powerful insights into your team
-Project planning and time tracking for agile teams
+<main class="main">
+    <div role="banner">
+        <img src="assets/images/illustration-devices.svg" alt="illustration devices">
+    </div>
+    <div role="main">
+        <div class="main__foretitle">
+            <span class="main__foretitle__item-one">New</span>
+            <span class="main__foretitle__item-two">Monograph Dashboard</span>
+        </div>
 
-Schedule a demo
-to see a live preview
+        <div class="main__info">
+            <h1 class="main__info__title">Powerful insights into your team</h1>
+            <p class="main__info__content">Project planning and time tracking for agile teams</p>
+        </div>
 
-<!--<footer>-->
-<!--    <p class="attribution">-->
-<!--        Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.-->
-<!--        Coded by <a href="#">Your Name Here</a>.-->
-<!--    </p>-->
-<!--</footer>-->
+        <div class="main__links">
+            <a class="main__links__item-one">Schedule a demo</a>
+            <a class="main__links__item-two">to see a live preview</a>
+        </div>
+    </div>
+</main>
 </body>
 </html>

@@ -1,0 +1,134 @@
+@import url(./reset.css);
+
+:root {
+
+    /*Colors*/
+
+    /*Primary*/
+    --color-primary-red-400: hsl(0, 100%, 68%);
+
+    /*Neutral*/
+    --color-neutral-blue-950: hsl(230, 29%, 20%);
+    --color-neutral-blue-100: hsl(207, 33%, 95%);
+
+    /*Typography*/
+
+    /*Body Copy*/
+    font-size: 18px;
+
+    /*Headings, Call-to-actions, Navigation*/
+    --ff-title: 'Barlow Condensed';
+    --fw-title-light: 400;
+    --fw-title-bold: 700;
+
+    /*Body*/
+    --ff-body: Barlow;
+    --fw-body: 400;
+}
+
+body {
+    --body-outpadding: 2rem;
+
+    width: 100vw; overflow-x: hidden;
+    min-height: 100vh;
+    padding: var(--body-outpadding);
+
+    font-family: var(--ff-body), sans-serif;
+    font-weight: var(--fw-body);
+
+    header, main {width: min(100%, 1440px); margin: auto;}
+    h1, a, .main__foretitle {font-family: var(--ff-title), sans-serif; text-transform: uppercase;}
+    svg, a {cursor: pointer;}
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block: 1rem;
+}
+.header__logo { g {fill: #323334; fill-rule: evenodd;} }
+.header__navigate {@media screen and (min-width: 600px) {display: flex; column-gap: 4rem;}}
+.header__list {
+    list-style: none; padding: unset;
+
+    display: flex; column-gap: 2rem; row-gap: 1rem;
+    @media screen and (max-width: 600px) {
+        flex-direction: column;
+        border-bottom: 1px solid var(--color-neutral-blue-100);
+        padding-bottom: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+}
+.header__list__items {font-weight: var(--fw-title-bold); &:hover {text-decoration: underline;}}
+.header__login { font-weight: var(--fw-title-bold); opacity: 50%; &:hover {text-decoration: underline;} }
+/*menus icons can only be displayed on mobile screen/hidden on large screen */
+.header__menus {@media screen and (min-width: 600px) {display: none;}}
+
+
+.main {
+    --main-py: 4rem; @media screen and (max-width: 600px) {--main-py: 2rem;}
+
+    display: flex; column-gap: 1.5rem; row-gap: 4rem;
+    flex-direction: row-reverse;
+    padding-block: var(--main-py);
+
+    @media screen and (min-width: 600px) {  align-items: center;  }
+    @media screen and (max-width: 900px) {  flex-direction: column;  }
+}
+.main [role="banner"] img {max-width: 150%;}
+.main [role="main"] {display: flex; flex-direction: column; row-gap: 1rem;}
+.main__foretitle {display: flex; flex-wrap: wrap; column-gap: 1rem;}
+.main__foretitle__item-one {
+    background: var(--color-neutral-blue-950); color: white;
+    font-weight: var(--fw-title-bold);
+    padding: 0.1rem 0.75rem;
+    border-radius: 50px;
+}
+.main__info { display: flex; flex-direction: column; gap: 1rem;}
+.main__info__title { font-size: 3em; word-break: break-word; line-height: 2.25ch;}
+.main__links {display: flex; column-gap: 1.5rem; align-items: center}
+.main__links__item-one {
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    color: white; font-weight: var(--fw-title-bold);
+    background: var(--color-primary-red-400);
+    &:hover { opacity: 75%; }
+}
+.main__foretitle__item-two,
+.main__links__item-two { color: var(--color-neutral-blue-950); letter-spacing: 0.3ch; opacity: 75%;}
+
+
+
+
+/**************************************************/
+/***************CLASSES*COMPONENTS*****************/
+/**************************************************/
+.mobile-nav {
+    .header:has(&) {position: relative;}
+    @media screen and (max-width: 600px) {
+        --nav-outpadding: 1rem;
+
+        position: absolute; z-index: 10;
+        top: 200%; right: 0; left: 0;
+
+        display: flex;
+        flex-direction: column;
+
+        text-align: center;
+        padding: var(--nav-outpadding);
+        background: white;
+        border-radius: 0.25rem;
+        box-shadow: rgba(0, 0, 0, 0.35) 0 5px 15px;
+    }
+}
+
+.bg-blue-shape {
+    width: 60vw; height: 60vh;
+    position: absolute; z-index: -1;
+    right: 0; top: 0;
+    background: var(--color-neutral-blue-100);
+    border-bottom-left-radius: 75px;
+}
+
+.hidden {@media screen and (max-width: 600px) {display: none;}}
